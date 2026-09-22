@@ -1,5 +1,6 @@
 package com.smartride.smartride.auth.controller;
 
+import com.smartride.smartride.auth.dto.LoginRequest;
 import com.smartride.smartride.auth.service.AuthService;
 import com.smartride.smartride.user.dto.RegisterRequest;
 import jakarta.validation.Valid;
@@ -18,6 +19,7 @@ public class AuthController {
     AuthController(AuthService authService){
         this.authService=authService;
     }
+
     @PostMapping("/register")
     public ResponseEntity<String> register(@Valid @RequestBody RegisterRequest request){
         authService.register(request);
@@ -25,4 +27,14 @@ public class AuthController {
         return ResponseEntity.status(HttpStatus.OK)
                 .body("user registered successfully");
     }
+
+    @PostMapping("/login")
+    public ResponseEntity<String> login(@Valid @RequestBody LoginRequest loginRequest){
+
+        String token= authService.login(loginRequest);
+
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(token);
+    }
+
 }

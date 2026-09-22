@@ -38,4 +38,9 @@ public class User {
     public void oncreate(){
         createdAt=LocalDateTime.now();
     }
+
+    private Double currentLatitude;
+    private Double currentLongitude;
+    private boolean available=false;
+
 }

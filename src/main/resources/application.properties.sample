@@ -9,4 +9,7 @@ spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.format_sql=true
 spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
 
+jwt.secret=your-sectet-key
+jwt.expiration=expiration-time-in-milliseconds
+
 server.port=8080
